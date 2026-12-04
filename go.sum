@@ -8,6 +8,8 @@ github.com/131/vauth-login v1.4.0 h1:QrjU17IIXl6LHrne1jbKHU1iluDbMTgEdkxEA6RCL3E
 github.com/131/vauth-login v1.4.0/go.mod h1:3XqRSpzkd8tiJdtOSwfv4Iiduk0OqQtywAIEBVwCitg=
 github.com/131/vauth-login v1.4.1 h1:801VWWToZBYlY8gxnNN9JraANSXiYVdZMdNhkyP3nIE=
 github.com/131/vauth-login v1.4.1/go.mod h1:Nh/LJoLuvn+YOHadySP5B9OJ3aEQp0DFxj37p1yquSk=
+github.com/131/vauth-login v1.4.2 h1:BHuHAlHizMpYYIud4w6Ypmx5W2DES6EMV+Bv5hW+wuI=
+github.com/131/vauth-login v1.4.2/go.mod h1:xTqpxHyDQi+pkyX+zcKSjHZ0bk+8qshtGkYXoDDf22k=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
