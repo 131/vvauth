@@ -1,6 +1,6 @@
 module github.com/131/vvauth/v2
 
-// version: 2.9.2
+// version: 2.9.3
 
 go 1.22
 

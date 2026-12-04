@@ -1,6 +1,6 @@
 {
   "name": "vvauth",
-  "version": "2.9.2",
+  "version": "2.9.3",
   "description": "Vault Auth helper",
   "main": "index.js",
   "bin": {
