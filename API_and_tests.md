@@ -50,6 +50,7 @@ methods; its interactive rendering is not the Go CLI contract.
 | --- | --- | --- |
 | `env` | `--source`, `--renew`, `--gitlab`, `--ping` | Resolve/export environment, initialize GitLab variables or probe runtime tokens |
 | `login` | `--source`, `--renew` | Authentication only; optionally export only VAULT_TOKEN |
+| `logout` | none | Remove only the selected profile’s local login cache without revocation |
 | `show` | — | Merged profile/private database |
 | `set` | `--k=KEY --v=VALUE` | Store an upper-cased private key |
 | `unset` | `--k=KEY` | Remove a private key |
@@ -68,7 +69,7 @@ when JSON was not requested, so sourcing does not show the runner menu.
 vauth <command> [positionals...] [--flag=value] [--ir://json]
 ```
 
-Commands are `env`, `login`, `show`, `set`, `unset`, `dotenv`, `install`, `version`
+Commands are `env`, `login`, `logout`, `show`, `set`, `unset`, `dotenv`, `install`, `version`
 and `gitlab`. `set KEY VALUE` / `unset KEY` also accept `--k` / `--v`. Boolean
 flags accept true, false, 0 and empty forms. `env` supports source, renew and
 gitlab and ping flags; `login` supports source and renew. Hidden `connect` remains

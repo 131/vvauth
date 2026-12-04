@@ -7,6 +7,7 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const {execFile} = require('child_process');
+const {createHash} = require('crypto');
 const {promisify} = require('util');
 const exec = promisify(execFile);
 const binary = process.env.VAUTH_TEST_BINARY;
@@ -140,6 +141,27 @@ printf '%s|continued|%s|%s|%s|%s\\n' "$status" "$OK" "$COUNT" "$FLAG" "$EMPTY"
 `, '--renew=0');
   assert.equal(shell.code, 0);
   assert.equal(shell.stdout, `0|continued|${values.OK}|42|false|\n`);
+});
+
+test('logout only removes the selected login cache and reports failure', async t => {
+  const address = 'https://vault.example.test';
+  const f = await fixture(t, {vault_addr : address, ssh_auth : {role : 'synthetic-user', path : 'ssh'}});
+  const directory = path.join(f.env.HOME, '.vauth', 'tokens');
+  const name = createHash('sha256').update(`${address}/ssh/synthetic-user/ssh/`).digest('hex');
+  const file = path.join(directory, name + '.creds');
+  const other = path.join(directory, 'other.creds');
+  fs.mkdirSync(directory, {recursive : true});
+  for(const target of [file, other]) fs.writeFileSync(target, 'fixture');
+  const result = await f.cli('logout');
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stdout, '');
+  assert.equal(fs.existsSync(file), false);
+  assert.equal(fs.existsSync(other), true);
+  assert.equal((await f.cli('logout')).code, 0);
+  fs.mkdirSync(file);
+  const failure = await f.cli('logout');
+  assert.equal(failure.code, 1);
+  assert.match(failure.stderr, /not a regular file/);
 });
 
 test('login --source exports only the resolved Vault session', async t => {

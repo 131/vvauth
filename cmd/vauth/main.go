@@ -11,6 +11,7 @@ import (
 	"runtime/debug"
 	"strings"
 
+	vauthlogin "github.com/131/vauth-login"
 	vvauth "github.com/131/vvauth/v2"
 )
 
@@ -19,6 +20,7 @@ const usage = `Usage: vauth <command> [--flag[=value]] [--ir://json]
 Commands:
   env [--source] [--renew | --ping] Resolve the .vauthrc environment (JSON with --ir://json)
   login [--source] [--renew]  Authenticate; --source exports VAULT_TOKEN
+  logout                      Remove the current profile’s local login cache
   dotenv                      Print the environment as K=v lines
   show                        Print the identity profile and .vauth_database
   set <key> <value>           Store a key in the .vauth_database
@@ -128,6 +130,16 @@ func run(argv []string) (err error) {
 
 	if command == "gitlab" {
 		return (&vvauth.Vauth{}).Gitlab()
+	}
+	if command == "logout" {
+		if len(args) != 0 || len(dict) != 0 {
+			return fmt.Errorf("logout takes no arguments")
+		}
+		login, err := vauthlogin.New()
+		if err != nil {
+			return err
+		}
+		return login.Logout()
 	}
 	vvauth.Version = buildVersion()
 	v, err := vvauth.New()

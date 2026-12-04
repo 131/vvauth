@@ -9,7 +9,17 @@ const options = command ? [`--ir://run=${command}`] : [];
 if(command === 'env' && !dict['ir://json'])
   options.push('--ir://raw');
 
-if(command === 'env' && (dict.source || dict.ping)) {
+if(command === 'logout') {
+  try {
+    if(args.length || Object.keys(dict).length)
+      throw new Error('logout takes no arguments');
+    const VauthLogin = require('vauth-login');
+    new VauthLogin().Logout();
+  } catch(err) {
+    console.error(err.message || err);
+    process.exitCode = 1;
+  }
+} else if(command === 'env' && (dict.source || dict.ping)) {
   (async () => {
     try {
       if(dict.ping) {

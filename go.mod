@@ -1,12 +1,12 @@
 module github.com/131/vvauth/v2
 
-// version: 2.8.2
+// version: 2.9.0
 
 go 1.22
 
 require (
 	github.com/131/ssh-agent-crypt v1.4.4
-	github.com/131/vauth-login v1.3.0
+	github.com/131/vauth-login v1.4.0
 	github.com/Masterminds/semver/v3 v3.5.0
 	gopkg.in/yaml.v3 v3.0.1
 )

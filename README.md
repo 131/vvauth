@@ -47,6 +47,10 @@ Both implementations write one JSON object to stdout; diagnostics remain on
 stderr. Node uses cnyks for its CLI; Go has a native command interface.
 [API_and_tests.md](API_and_tests.md) defines both contracts.
 
+`vauth logout` removes the selected profile's local login cache. A missing
+cache is success; a filesystem error exits nonzero. It does not revoke a
+Vault token, stop the SSH agent, or unset variables in the parent shell.
+
 ## Probe the current runtime
 
 `venv --ping` (or `vauth env --ping`) validates the inherited `VAULT_TOKEN`
