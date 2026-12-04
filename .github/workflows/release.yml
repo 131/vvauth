@@ -21,8 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.x'
-      # Go's interop tests execute the Node SDK as well.
-      - run: npm install
+      # Interop tests use the same SDK version as the binary, even before npm propagation.
+      - name: Install interop test dependencies
+        run: |
+          sdk=$(go mod download -json github.com/131/vauth-login | jq -er .Dir)
+          npm pack --pack-destination "$RUNNER_TEMP" "$sdk"
+          version=$(node -p 'require(process.argv[1]).version' "$sdk/package.json")
+          npm install --no-save "$RUNNER_TEMP/vauth-login-$version.tgz"
       - run: go vet ./... && go test ./...
       - uses: actions/checkout@v4
         with:
