@@ -17,8 +17,8 @@
     "mout": "^1.2.4",
     "nyks": "^6.18.0",
     "semver": "^7.5.4",
-    "ssh-agent-crypt": "^1.4.4",
-    "vauth-login": "^1.4.2"
+    "ssh-agent-crypt": "^2.0.0",
+    "vauth-login": "^1.5.0"
   },
   "devDependencies": {
     "eslint": "^8.57.0",

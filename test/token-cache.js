@@ -803,7 +803,7 @@ for(const inherited of ['', 'inherited-token']) {
   });
 }
 
-test('Windows keeps cache enabled and selects Pageant without SSH_AUTH_SOCK', async t => {
+test('Node on Windows requires an explicit SSH_AUTH_SOCK', async t => {
   const {client, file} = await fixture(t);
   const home = path.dirname(path.dirname(path.dirname(file)));
   const rc = path.join(home, 'foundry.vauthrc');
@@ -824,12 +824,19 @@ test('Windows keeps cache enabled and selects Pageant without SSH_AUTH_SOCK', as
       result.cacheDisabled = attempts === 0;
       instance._read_token_cache = async () => undefined;
       return instance.Connect();
-    }).then(() => process.stdout.write(JSON.stringify(result))).catch(() => process.exit(1));`;
-  const output = await exec(process.execPath, ['-e', script], {
-    cwd : home,
-    env : {...process.env, VAUTHRC : rc, VAULT_TOKEN : '', SSH_AUTH_SOCK : ''},
-  });
-  assert.deepEqual(JSON.parse(output.stdout), {cacheDisabled : false, role : 'windows-role', agent : 'pageant'});
+    }).catch(err => { result.error = err.message; })
+      .then(() => process.stdout.write(JSON.stringify(result)));`;
+  const pipe = String.raw`\\.\pipe\test-agent`;
+  for(const [socket, expected] of [
+    ['', {cacheDisabled : true, role : 'windows-role', error : 'SSH_AUTH_SOCK is required for SSH authentication'}],
+    [pipe, {cacheDisabled : false, role : 'windows-role', agent : pipe}],
+  ]) {
+    const output = await exec(process.execPath, ['-e', script], {
+      cwd : home,
+      env : {...process.env, VAUTHRC : rc, VAULT_TOKEN : '', SSH_AUTH_SOCK : socket},
+    });
+    assert.deepEqual(JSON.parse(output.stdout), expected);
+  }
 });
 
 test('env.map keys must be environment variable names (they reach `export KEY=` unescaped)', async t => {

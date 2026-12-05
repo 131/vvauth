@@ -15,7 +15,7 @@ import (
 	"strings"
 
 	nyksstring "github.com/131/nyks/v6/string"
-	sshagentcrypt "github.com/131/ssh-agent-crypt"
+	sshagentcrypt "github.com/131/ssh-agent-crypt/v2"
 	vauthlogin "github.com/131/vauth-login"
 	"github.com/Masterminds/semver/v3"
 )

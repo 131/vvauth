@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	sshagentcrypt "github.com/131/ssh-agent-crypt"
+	sshagentcrypt "github.com/131/ssh-agent-crypt/v2"
 )
 
 // Fresh clients exercise encrypted disk hits; each issuer also repeats a late

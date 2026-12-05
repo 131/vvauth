@@ -104,9 +104,10 @@ venv --gitlab
 
 An inherited `VAULT_TOKEN` is reused offline. Otherwise, vauth-login handles
 login and the SSH-agent-encrypted cache in `~/.vauth/tokens`. `token_cache: false`
-disables disk caching. SSH uses `SSH_AUTH_SOCK`, or native Windows Pageant/OpenSSH
-pipe discovery. Review a project-selected Vault before vouching for it in the
-home configuration or environment.
+disables disk caching. Node requires `SSH_AUTH_SOCK` for SSH login on every
+platform (set it to the agent named pipe on Windows). The native Windows binary
+can also discover the Pageant or OpenSSH pipe. Review a project-selected Vault
+before vouching for it in the home configuration or environment.
 
 Review and trust the project configuration before sourcing it. It controls
 the exported environment and local file decryption; the Vault-address check

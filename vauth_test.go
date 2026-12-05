@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	sshagentcrypt "github.com/131/ssh-agent-crypt"
+	sshagentcrypt "github.com/131/ssh-agent-crypt/v2"
 	vauthlogin "github.com/131/vauth-login"
 )
 
@@ -643,7 +643,7 @@ func TestCacheIsArmorOnly(t *testing.T) {
 		t.Fatalf("not armored: %q", armor[:40])
 	}
 	// The ssh-agent-crypt CLI (Go) decrypts the same armor.
-	cli := exec.Command("go", "run", "github.com/131/ssh-agent-crypt/cmd/ssh-agent-crypt", "-decrypt")
+	cli := exec.Command("go", "run", "github.com/131/ssh-agent-crypt/v2/cmd/ssh-agent-crypt", "-decrypt")
 	cli.Stdin = bytes.NewReader(armor)
 	cli.Env = append(os.Environ(), "SSH_AUTH_SOCK="+agentSocket)
 	out, err := cli.Output()

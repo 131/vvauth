@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	sshagentcrypt "github.com/131/ssh-agent-crypt"
+	sshagentcrypt "github.com/131/ssh-agent-crypt/v2"
 )
 
 type delegateTransport func(*http.Request) (*http.Response, error)

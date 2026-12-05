@@ -22,7 +22,7 @@ module.exports = {
     let key = createHash('sha256').update(JSON.stringify([this.VAULT_ADDR.replace(/^\/+|\/+$/g, ''), parent, role])).digest('hex');
     let file = path.join(os.homedir(), '.vauth', 'delegates', key + '.creds');
     this._delegates ||= new Map();
-    const disk = this.RC.token_cache !== false && (process.env.SSH_AUTH_SOCK || process.platform === 'win32');
+    const disk = this.RC.token_cache !== false && process.env.SSH_AUTH_SOCK;
     let cache = this._delegates.get(key);
     if(!renew && !valid(cache, parent, Date.now()) && disk)
       try { cache = JSON.parse(await decrypt(fs.readFileSync(file))); } catch(err) {}
